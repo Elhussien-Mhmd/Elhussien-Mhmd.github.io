@@ -189,7 +189,8 @@ export const aiCertificates: Certificate[] = [
     credentialUrl: "https://www.coursera.org/account/accomplishments/verify/SGK2SCPTA4QF",
     description: "Foundational concepts of generative AI, foundation models, transformer architectures, and how generative workflows differ from traditional machine learning.",
     skills: ["Generative AI", "Foundation Models", "Google Cloud", "LLMs"],
-    image: certGenAi
+    image: certGenAi,
+    featured: true
   },
   {
     title: "Create a Comprehensive Project Plan from Scratch with AI",
