@@ -14,17 +14,13 @@ interface TimelineItem {
 
 interface Props {
   id: string;
-  badge: string;
-  title: string;
-  subtitle: string;
   items: TimelineItem[];
   theme?: "indigo" | "cyan";
 }
 
-const { id, badge, title, subtitle, items, theme = "indigo" } = Astro.props;
+const { id, items, theme = "indigo" } = Astro.props;
 
 const isCyan = theme === "cyan";
-const accentText = isCyan ? "text-cyan-600 dark:text-cyan-400" : "text-indigo-600 dark:text-indigo-400";
 
 // 3D Perspective geometry settings: pulled-back perspective with generous pole height & top/bottom margins
 const colWidth = 365;
@@ -56,13 +52,6 @@ const milestones = items.map((item, index) => {
 ---
 
 <div class="perspective-timeline-section w-full select-none" data-timeline-id={id}>
-  <!-- Section Header -->
-  <div class="mb-6">
-    <h2 class={`text-xs font-semibold uppercase tracking-wider ${accentText}`}>{badge}</h2>
-    <h3 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mt-1">{title}</h3>
-    <p class="mt-1 text-sm text-slate-600 dark:text-slate-400 max-w-xl">{subtitle}</p>
-  </div>
-
   <!-- Perspective 3D Timeline Stage with 4-sided soft shading boundaries -->
   <div class="timeline-stage relative rounded-3xl">
     <!-- Subtle ambient stage surface with soft top & bottom inset shadows -->
