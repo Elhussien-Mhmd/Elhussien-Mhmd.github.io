@@ -22,23 +22,45 @@ const { id, items, theme = "indigo" } = Astro.props;
 
 const isCyan = theme === "cyan";
 
-// 3D Perspective geometry settings: compact vertical envelope to fit cleanly without page scrollbar
+// 3D Perspective geometry settings: curved ascending depth rail with compact vertical footprint
 const colWidth = 365;
 const startX = 85;
 const totalWidth = startX + (items.length - 1) * colWidth + 420;
-const canvasHeight = 405;
+const canvasHeight = 435;
 
-// Ground line: perspective line receding from lower-left up towards background right
-const lineStartY = 368;
-const lineEndY = 305;
-const slope = (lineEndY - lineStartY) / (totalWidth - 100);
+// Cubic Bezier ground curve: starts low at front-left and sweeps upward at an angle into the screen.
+// Control X points at 1/3 and 2/3 make x(t) strictly linear so t = (x - x0) / L matches the SVG path exactly.
+const curveX0 = 10;
+const curveX1 = totalWidth - 10;
+const curveSpan = curveX1 - curveX0;
+const curveXc1 = Math.round(curveX0 + curveSpan / 3);
+const curveXc2 = Math.round(curveX0 + (2 * curveSpan) / 3);
 
-// Milestones positioned along the 3D perspective floor
+const curveY0 = 398;
+const curveYc1 = 395;
+const curveYc2 = 272;
+const curveY1 = 262;
+
+const curvePath = `M ${curveX0} ${curveY0} C ${curveXc1} ${curveYc1}, ${curveXc2} ${curveYc2}, ${curveX1} ${curveY1}`;
+const curveShadowPath = `M ${curveX0} ${curveY0 + 3.5} C ${curveXc1} ${curveYc1 + 3.5}, ${curveXc2} ${curveYc2 + 3.5}, ${curveX1} ${curveY1 + 3.5}`;
+
+function evalCurveY(x: number): number {
+  const t = Math.max(0, Math.min(1, (x - curveX0) / curveSpan));
+  const mt = 1 - t;
+  return Math.round(
+    mt * mt * mt * curveY0 +
+    3 * mt * mt * t * curveYc1 +
+    3 * mt * t * t * curveYc2 +
+    t * t * t * curveY1
+  );
+}
+
+// Milestones positioned along the curved 3D perspective floor
 const milestones = items.map((item, index) => {
   const x = startX + index * colWidth;
-  const yGround = Math.round(lineStartY + slope * x);
+  const yGround = evalCurveY(x);
   // Dynamic pole heights stepping with perspective cadence (clear of top/bottom edge shadows)
-  const yTopOffsets = [44, 34, 42, 32, 38, 30];
+  const yTopOffsets = [46, 36, 42, 30, 26, 22];
   const yTop = yTopOffsets[index % yTopOffsets.length];
   return {
     ...item,
@@ -57,10 +79,10 @@ const milestones = items.map((item, index) => {
     <!-- Subtle ambient stage surface with soft top & bottom inset shadows -->
     <div class="relative rounded-3xl bg-slate-100/40 dark:bg-slate-900/35 shadow-[inset_0_24px_36px_-18px_rgba(15,23,42,0.12),inset_0_-24px_36px_-18px_rgba(15,23,42,0.12)] dark:shadow-[inset_0_28px_40px_-16px_rgba(2,6,23,0.85),inset_0_-28px_40px_-16px_rgba(2,6,23,0.85)] overflow-hidden">
       <!-- Top edge gradient shadow -->
-      <div class="pointer-events-none absolute inset-x-0 top-0 h-10 z-30 bg-gradient-to-b from-slate-50 via-slate-50/75 to-transparent dark:from-slate-950 dark:via-slate-950/75"></div>
+      <div class="pointer-events-none absolute inset-x-0 top-0 h-8 z-30 bg-gradient-to-b from-slate-50 via-slate-50/75 to-transparent dark:from-slate-950 dark:via-slate-950/75"></div>
 
       <!-- Bottom edge gradient shadow -->
-      <div class="pointer-events-none absolute inset-x-0 bottom-0 h-10 z-30 bg-gradient-to-t from-slate-50 via-slate-50/75 to-transparent dark:from-slate-950 dark:via-slate-950/75"></div>
+      <div class="pointer-events-none absolute inset-x-0 bottom-0 h-8 z-30 bg-gradient-to-t from-slate-50 via-slate-50/75 to-transparent dark:from-slate-950 dark:via-slate-950/75"></div>
 
       <!-- Left boundary shading transition (active only after scrolling past start) -->
       <div class="edge-fade-left pointer-events-none absolute inset-y-0 left-0 w-20 sm:w-28 z-30 bg-gradient-to-r from-slate-50 via-slate-50/75 to-transparent dark:from-slate-950 dark:via-slate-950/75 opacity-0 transition-opacity duration-300"></div>
@@ -118,26 +140,22 @@ const milestones = items.map((item, index) => {
           </linearGradient>
         </defs>
 
-        <!-- 1. The Perspective Ground Rail (runs diagonally from front-left into back-right depth) -->
+        <!-- 1. The Curved Perspective Ground Rail (sweeping upward at an angle into depth) -->
         <!-- Soft shadow underneath the rail -->
-        <line
-          x1="10"
-          y1={lineStartY + 3}
-          x2={totalWidth - 10}
-          y2={lineEndY + 3}
+        <path
+          d={curveShadowPath}
           stroke="rgba(0,0,0,0.08)"
           stroke-width="6"
           stroke-linecap="round"
+          fill="none"
         />
-        <!-- Main Ground Line -->
-        <line
-          x1="10"
-          y1={lineStartY}
-          x2={totalWidth - 10}
-          y2={lineEndY}
+        <!-- Main Curved Ground Path -->
+        <path
+          d={curvePath}
           stroke={`url(#ground-grad-${id})`}
           stroke-width="3.5"
           stroke-linecap="round"
+          fill="none"
           class="dark:stroke-slate-700"
         />
 
@@ -224,7 +242,7 @@ const milestones = items.map((item, index) => {
             left: `${m.x}px`,
             bottom: `${canvasHeight - m.yGround}px`,
             height: `${m.height}px`,
-            width: '265px',
+            width: '280px',
             opacity: 1
           }}
         >
