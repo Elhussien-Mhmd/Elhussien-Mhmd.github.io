@@ -26,10 +26,10 @@ const { id, badge, title, subtitle, items, theme = "indigo" } = Astro.props;
 const isCyan = theme === "cyan";
 const accentText = isCyan ? "text-cyan-600 dark:text-cyan-400" : "text-indigo-600 dark:text-indigo-400";
 
-// 3D Perspective geometry settings: balanced spacing so visible milestones fit cleanly inside the bounded stage
-const colWidth = 410;
+// 3D Perspective geometry settings: balanced spacing so visible milestones fit cleanly inside the shaded stage
+const colWidth = 395;
 const startX = 64;
-const totalWidth = startX + (items.length - 1) * colWidth + 440;
+const totalWidth = startX + (items.length - 1) * colWidth + 460;
 const canvasHeight = 510;
 
 // Ground line: perspective line receding from lower-left up towards background right
@@ -63,14 +63,25 @@ const milestones = items.map((item, index) => {
     <p class="mt-1 text-sm text-slate-600 dark:text-slate-400 max-w-xl">{subtitle}</p>
   </div>
 
-  <!-- Perspective 3D Timeline Stage with crisp container boundaries -->
-  <div class="relative rounded-3xl border border-slate-200 dark:border-slate-800 bg-white/90 dark:bg-slate-900/55 shadow-sm overflow-hidden">
-    <div
-      class="timeline-track relative overflow-x-auto overflow-y-hidden select-none cursor-grab active:cursor-grabbing [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden py-4"
-      tabindex="0"
-      role="region"
-      aria-label="3D perspective career timeline"
-    >
+  <!-- Perspective 3D Timeline Stage with soft shading-away boundaries -->
+  <div class="timeline-stage relative rounded-3xl">
+    <!-- Top boundary hairline shading smoothly away at both ends -->
+    <div class="pointer-events-none h-px w-full bg-gradient-to-r from-transparent via-slate-300/80 dark:via-slate-700/80 to-transparent"></div>
+
+    <!-- Subtle ambient stage surface fading smoothly toward edges -->
+    <div class="relative bg-gradient-to-r from-transparent via-white/70 to-transparent dark:via-slate-900/45 shadow-[inset_0_12px_28px_-20px_rgba(15,23,42,0.12),inset_0_-12px_28px_-20px_rgba(15,23,42,0.12)] dark:shadow-[inset_0_12px_28px_-20px_rgba(0,0,0,0.45),inset_0_-12px_28px_-20px_rgba(0,0,0,0.45)]">
+      <!-- Left boundary shading transition (active only after scrolling past start) -->
+      <div class="edge-fade-left pointer-events-none absolute inset-y-0 left-0 w-20 sm:w-28 z-30 bg-gradient-to-r from-slate-50 via-slate-50/75 to-transparent dark:from-slate-950 dark:via-slate-950/75 opacity-0 transition-opacity duration-300"></div>
+
+      <!-- Right boundary shading transition (fades away cleanly when reaching 2026) -->
+      <div class="edge-fade-right pointer-events-none absolute inset-y-0 right-0 w-20 sm:w-28 z-30 bg-gradient-to-l from-slate-50 via-slate-50/75 to-transparent dark:from-slate-950 dark:via-slate-950/75 opacity-100 transition-opacity duration-300"></div>
+
+      <div
+        class="timeline-track relative overflow-x-auto overflow-y-hidden select-none cursor-grab active:cursor-grabbing [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden py-4"
+        tabindex="0"
+        role="region"
+        aria-label="3D perspective career timeline"
+      >
     <!-- 3D Perspective Plane Canvas -->
     <div
       class="relative"
@@ -322,10 +333,12 @@ const milestones = items.map((item, index) => {
       ))}
     </div>
   </div>
-    <!-- Subtle bottom boundary progress track -->
-    <div class="h-1 w-full bg-slate-100 dark:bg-slate-800/80">
+    </div>
+
+    <!-- Bottom boundary hairline & subtle progress shading -->
+    <div class="relative h-px w-full bg-gradient-to-r from-transparent via-slate-300/80 dark:via-slate-700/80 to-transparent">
       <div
-        class={`timeline-progress-bar h-full transition-all duration-150 ${isCyan ? "bg-cyan-500" : "bg-indigo-600"}`}
+        class={`timeline-progress-bar h-[2px] -top-[0.5px] relative transition-all duration-150 opacity-80 ${isCyan ? "bg-gradient-to-r from-transparent via-cyan-500 to-cyan-400" : "bg-gradient-to-r from-transparent via-indigo-500 to-indigo-400"}`}
         style="width: 35%"
       ></div>
     </div>
@@ -343,6 +356,8 @@ const milestones = items.map((item, index) => {
       const track = section.querySelector('.timeline-track');
       const nodes = section.querySelectorAll('.milestone-node');
       const progressBar = section.querySelector('.timeline-progress-bar');
+      const fadeLeft = section.querySelector('.edge-fade-left');
+      const fadeRight = section.querySelector('.edge-fade-right');
 
       if (!track || nodes.length === 0) return;
 
@@ -356,6 +371,14 @@ const milestones = items.map((item, index) => {
         if (progressBar && track.scrollWidth > 0) {
           const pct = Math.min(100, Math.max(15, ((track.scrollLeft + track.clientWidth) / track.scrollWidth) * 100));
           progressBar.style.width = `${pct.toFixed(1)}%`;
+        }
+
+        const maxScroll = track.scrollWidth - track.clientWidth;
+        if (fadeLeft) {
+          fadeLeft.style.opacity = track.scrollLeft > 16 ? '1' : '0';
+        }
+        if (fadeRight) {
+          fadeRight.style.opacity = maxScroll > 16 && track.scrollLeft < maxScroll - 16 ? '1' : '0';
         }
 
         nodes.forEach((node) => {
@@ -405,7 +428,8 @@ const milestones = items.map((item, index) => {
         }
       }
 
-      section.addEventListener('wheel', handleWheel, { passive: false });
+      // Scoped strictly inside the bounded timeline track so outside areas scroll the page vertically
+      track.addEventListener('wheel', handleWheel, { passive: false });
 
       // 2. Native scroll listener
       let isScrolling = false;
@@ -449,8 +473,9 @@ const milestones = items.map((item, index) => {
         updateDepthFocus();
       });
 
-      // Initial focus calculation
+      // Initial focus & boundary calculation
       updateDepthFocus();
+      window.addEventListener('resize', updateDepthFocus);
     });
   }
 
