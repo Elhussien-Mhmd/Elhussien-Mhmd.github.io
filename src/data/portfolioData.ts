@@ -65,19 +65,19 @@ export const aiProjects: Project[] = [
 export const aiSkills: SkillCategory[] = [
   {
     category: "Applied AI & LLM Orchestration",
-    items: ["AI Agents", "Prompt Engineering", "RAG Pipelines", "Tool & Function Calling", "OpenAI / Anthropic / Gemini APIs", "Structured Outputs", "LangChain / LlamaIndex", "Hugging Face"]
+    items: ["AI Agents", "Prompt Engineering", "RAG Pipelines", "Tool & Function Calling", "OpenAI / Anthropic / Gemini APIs", "Structured Outputs", "Multi-Model Routing", "NLP Foundations"]
   },
   {
-    category: "Model Deployment & Edge Runtimes",
-    items: ["ONNX Runtime", "TensorRT", "Ollama / vLLM", "YOLO / OpenCV", "Edge Inference", "TensorFlow Lite", "Quantization & Pruning"]
+    category: "Multimodal & Voice AI",
+    items: ["Whisper (Speech-to-Text)", "Real-Time Audio & Subtitles", "Document Synthesis (.docx / .pptx)", "Vision-Language APIs", "Semantic Search & Embeddings", "Context Management"]
   },
   {
-    category: "Software & Systems Architecture",
-    items: ["Python", "FastAPI", "Docker", "Linux / Bash", "Vector Databases", "Git & GitHub", "REST APIs", "CI / CD"]
+    category: "Backend & AI Systems",
+    items: ["Python", "FastAPI", "Async APIs & Streaming", "Vector Databases", "Docker", "PostgreSQL", "REST APIs", "Git & CI/CD"]
   },
   {
-    category: "Hardware & Edge Perception Integration",
-    items: ["ROS 2 Integration", "Camera Pipelines", "Edge Accelerators (Jetson)", "Serial Telemetry", "Autonomous Perception"]
+    category: "Frontend & AI Workspaces",
+    items: ["TypeScript", "React", "Astro", "Tailwind CSS", "Yjs (Collaborative State)", "Desktop & Web AI Apps"]
   }
 ];
 
@@ -136,7 +136,7 @@ export const aiTimeline: TimelineItem[] = [
     description: "Architecting production agentic workflows, dynamic tool calling pipelines, and high-precision RAG systems on top of state-of-the-art foundation models.",
     achievements: [
       "Engineered multi-agent task orchestration system with tool calling and structured outputs, reducing operational turnaround by 40%.",
-      "Deployed quantized YOLO and computer vision models on edge runtimes (ONNX Runtime / TensorRT) for sub-15ms visual inference.",
+      "Implemented LLM evaluation harnesses, fallback routing, and latency caching across production FastAPI services.",
       "Built resilient semantic search and reranking pipelines handling thousands of documents with vector databases."
     ],
     technologies: ["AI Agents", "Python", "FastAPI", "RAG"]
@@ -163,11 +163,11 @@ export const aiTimeline: TimelineItem[] = [
     company: "Frontier Intelligence Labs",
     type: "Autonomous Systems",
     color: "#8b5cf6",
-    description: "Pioneering real-time multi-agent self-healing architectures, dynamic reasoning loops, and local multimodal edge models.",
+    description: "Pioneering real-time multi-agent self-healing architectures, dynamic reasoning loops, and multimodal AI workspace systems.",
     achievements: [
-      "Architecting low-latency local inference agents with speculative decoding and structured schemas."
+      "Architecting low-latency reasoning agents with structured schemas, automated verification, and cost-aware model routing."
     ],
-    technologies: ["Autonomous Agents", "Edge AI", "vLLM", "Tool Calling"]
+    technologies: ["Autonomous Agents", "RAG", "LLM Routing", "Tool Calling"]
   }
 ];
 
