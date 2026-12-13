@@ -26,11 +26,11 @@ const { id, badge, title, subtitle, items, theme = "indigo" } = Astro.props;
 const isCyan = theme === "cyan";
 const accentText = isCyan ? "text-cyan-600 dark:text-cyan-400" : "text-indigo-600 dark:text-indigo-400";
 
-// 3D Perspective geometry settings: large spacing between each year and generous right padding
-const colWidth = 440;
-const startX = 80;
-const totalWidth = startX + (items.length - 1) * colWidth + 480;
-const canvasHeight = 520;
+// 3D Perspective geometry settings: balanced spacing so visible milestones fit cleanly inside the bounded stage
+const colWidth = 410;
+const startX = 64;
+const totalWidth = startX + (items.length - 1) * colWidth + 440;
+const canvasHeight = 510;
 
 // Ground line: perspective line receding from lower-left up towards background right
 const lineStartY = 455;
@@ -63,13 +63,14 @@ const milestones = items.map((item, index) => {
     <p class="mt-1 text-sm text-slate-600 dark:text-slate-400 max-w-xl">{subtitle}</p>
   </div>
 
-  <!-- Perspective 3D Timeline Stage (Floating Directly on Page, No harsh cut edges) -->
-  <div
-    class="timeline-track relative overflow-x-auto overflow-y-hidden select-none cursor-grab active:cursor-grabbing [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden py-4"
-    tabindex="0"
-    role="region"
-    aria-label="3D perspective career timeline"
-  >
+  <!-- Perspective 3D Timeline Stage with crisp container boundaries -->
+  <div class="relative rounded-3xl border border-slate-200 dark:border-slate-800 bg-white/90 dark:bg-slate-900/55 shadow-sm overflow-hidden">
+    <div
+      class="timeline-track relative overflow-x-auto overflow-y-hidden select-none cursor-grab active:cursor-grabbing [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden py-4"
+      tabindex="0"
+      role="region"
+      aria-label="3D perspective career timeline"
+    >
     <!-- 3D Perspective Plane Canvas -->
     <div
       class="relative"
@@ -321,6 +322,14 @@ const milestones = items.map((item, index) => {
       ))}
     </div>
   </div>
+    <!-- Subtle bottom boundary progress track -->
+    <div class="h-1 w-full bg-slate-100 dark:bg-slate-800/80">
+      <div
+        class={`timeline-progress-bar h-full transition-all duration-150 ${isCyan ? "bg-cyan-500" : "bg-indigo-600"}`}
+        style="width: 35%"
+      ></div>
+    </div>
+  </div>
 </div>
 
 <script is:inline>
@@ -333,6 +342,7 @@ const milestones = items.map((item, index) => {
 
       const track = section.querySelector('.timeline-track');
       const nodes = section.querySelectorAll('.milestone-node');
+      const progressBar = section.querySelector('.timeline-progress-bar');
 
       if (!track || nodes.length === 0) return;
 
@@ -342,6 +352,11 @@ const milestones = items.map((item, index) => {
         if (!track) return;
         const trackRect = track.getBoundingClientRect();
         const focusPoint = trackRect.left + trackRect.width * 0.38;
+
+        if (progressBar && track.scrollWidth > 0) {
+          const pct = Math.min(100, Math.max(15, ((track.scrollLeft + track.clientWidth) / track.scrollWidth) * 100));
+          progressBar.style.width = `${pct.toFixed(1)}%`;
+        }
 
         nodes.forEach((node) => {
           const nodeRect = node.getBoundingClientRect();
