@@ -7,11 +7,13 @@ import '../styles/global.css';
 interface Props {
   title?: string;
   description?: string;
+  compactFooter?: boolean;
 }
 
 const { 
   title = "My Portfolio", 
-  description = "Personal portfolio website built with Astro and Tailwind CSS" 
+  description = "Personal portfolio website built with Astro and Tailwind CSS",
+  compactFooter = false
 } = Astro.props;
 ---
 
@@ -37,9 +39,9 @@ const {
   </head>
   <body class="min-h-screen flex flex-col bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 antialiased transition-colors duration-200">
     <Header />
-    <main class="flex-1">
+    <main class="flex-1 flex flex-col">
       <slot />
     </main>
-    <Footer />
+    <Footer compact={compactFooter} />
   </body>
 </html>

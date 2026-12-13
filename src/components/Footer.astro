@@ -1,9 +1,14 @@
 ---
 // src/components/Footer.astro
+interface Props {
+  compact?: boolean;
+}
+
+const { compact = false } = Astro.props;
 const year = new Date().getFullYear();
 ---
 
-<footer class="border-t border-slate-200 dark:border-slate-800 py-10 text-center text-sm text-slate-500 dark:text-slate-400 transition-colors">
+<footer class={`border-t border-slate-200 dark:border-slate-800 ${compact ? "py-4" : "py-10"} text-center text-sm text-slate-500 dark:text-slate-400 transition-colors`}>
   <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
     <p>© {year} Elhussien Muhammad. Built with Astro & Tailwind CSS.</p>
     <div class="flex items-center gap-6">
