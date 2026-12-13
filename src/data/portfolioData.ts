@@ -64,20 +64,20 @@ export const aiProjects: Project[] = [
 
 export const aiSkills: SkillCategory[] = [
   {
-    category: "Applied AI & LLM Orchestration",
-    items: ["AI Agents", "Prompt Engineering", "RAG Pipelines", "Tool & Function Calling", "OpenAI / Anthropic / Gemini APIs", "Structured Outputs", "Multi-Model Routing", "NLP Foundations"]
+    category: "Generative AI & Prompt Engineering",
+    items: ["Generative AI", "Foundation Models", "LLMs", "Prompt Engineering", "Few-Shot Prompting", "Structured Outputs", "OpenAI / Anthropic / Gemini APIs", "Multi-Model Routing"]
   },
   {
-    category: "Multimodal & Voice AI",
-    items: ["Whisper (Speech-to-Text)", "Real-Time Audio & Subtitles", "Document Synthesis (.docx / .pptx)", "Vision-Language APIs", "Semantic Search & Embeddings", "Context Management"]
+    category: "AI Agents, NLP & Modeling",
+    items: ["AI Agents", "NLP Foundations", "Workflow Automation", "Tool & Function Calling", "Machine Learning", "Predictive Modeling", "Model Evaluation", "AI Planning"]
   },
   {
-    category: "Backend & AI Systems",
-    items: ["Python", "FastAPI", "Async APIs & Streaming", "Vector Databases", "Docker", "PostgreSQL", "REST APIs", "Git & CI/CD"]
+    category: "Speech, Document AI & Backend",
+    items: ["Python", "FastAPI", "Whisper (Speech-to-Text)", "Voice AI & Subtitles", "Document Synthesis (.docx / .pptx)", "Async REST APIs", "Docker", "Google Cloud"]
   },
   {
-    category: "Frontend & AI Workspaces",
-    items: ["TypeScript", "React", "Astro", "Tailwind CSS", "Yjs (Collaborative State)", "Desktop & Web AI Apps"]
+    category: "AI Product Interfaces & Tooling",
+    items: ["TypeScript", "React", "Astro", "Tailwind CSS", "Yjs (Collaborative State)", "Desktop & Web AI Apps", "Git & GitHub"]
   }
 ];
 
@@ -189,7 +189,7 @@ export const aiCertificates: Certificate[] = [
     credentialId: "2KZ6DKATUMCV",
     credentialUrl: "https://www.coursera.org/account/accomplishments/verify/2KZ6DKATUMCV",
     description: "Applied AI workflows for structured project scoping, milestone decomposition, risk analysis, and automated documentation synthesis.",
-    skills: ["Applied AI", "Workflow Automation", "AI Planning", "Prompting"]
+    skills: ["Workflow Automation", "AI Planning", "Prompt Engineering", "Generative AI"]
   },
   {
     title: "Decoding AI: A Deep Dive into AI Models and Predictions",
@@ -198,7 +198,7 @@ export const aiCertificates: Certificate[] = [
     credentialId: "72HQPHFVCCK8",
     credentialUrl: "https://www.coursera.org/account/accomplishments/verify/72HQPHFVCCK8",
     description: "In-depth exploration of how AI and machine learning models learn patterns, evaluate predictions, and generalize across real-world datasets.",
-    skills: ["AI Models", "Machine Learning", "Predictive Modeling", "Evaluation"]
+    skills: ["Foundation Models", "Machine Learning", "Predictive Modeling", "Model Evaluation"]
   },
   {
     title: "Start Writing Prompts like a Pro",
@@ -216,6 +216,6 @@ export const aiCertificates: Certificate[] = [
     credentialId: "PXLYWE8S1D04",
     credentialUrl: "https://www.coursera.org/account/accomplishments/verify/PXLYWE8S1D04",
     description: "Foundations of autonomous AI agents, natural language processing pipelines, tool-augmented reasoning, and workflow automation.",
-    skills: ["AI Agents", "NLP", "Automation", "LLM Workflows"]
+    skills: ["AI Agents", "NLP Foundations", "Workflow Automation", "Tool & Function Calling"]
   }
 ];
