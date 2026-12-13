@@ -36,6 +36,7 @@ export interface Certificate {
   credentialUrl: string;
   description: string;
   skills: string[];
+  featured?: boolean;
 }
 
 // AI Engineer Profile Data
@@ -198,7 +199,8 @@ export const aiCertificates: Certificate[] = [
     credentialId: "72HQPHFVCCK8",
     credentialUrl: "https://www.coursera.org/account/accomplishments/verify/72HQPHFVCCK8",
     description: "In-depth exploration of how AI and machine learning models learn patterns, evaluate predictions, and generalize across real-world datasets.",
-    skills: ["Foundation Models", "Machine Learning", "Predictive Modeling", "Model Evaluation"]
+    skills: ["Foundation Models", "Machine Learning", "Predictive Modeling", "Model Evaluation"],
+    featured: true
   },
   {
     title: "Start Writing Prompts like a Pro",
@@ -216,6 +218,7 @@ export const aiCertificates: Certificate[] = [
     credentialId: "PXLYWE8S1D04",
     credentialUrl: "https://www.coursera.org/account/accomplishments/verify/PXLYWE8S1D04",
     description: "Foundations of autonomous AI agents, natural language processing pipelines, tool-augmented reasoning, and workflow automation.",
-    skills: ["AI Agents", "NLP Foundations", "Workflow Automation", "Tool & Function Calling"]
+    skills: ["AI Agents", "NLP Foundations", "Workflow Automation", "Tool & Function Calling"],
+    featured: true
   }
 ];
