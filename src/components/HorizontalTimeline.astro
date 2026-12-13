@@ -26,23 +26,23 @@ const { id, badge, title, subtitle, items, theme = "indigo" } = Astro.props;
 const isCyan = theme === "cyan";
 const accentText = isCyan ? "text-cyan-600 dark:text-cyan-400" : "text-indigo-600 dark:text-indigo-400";
 
-// 3D Perspective geometry settings: generous top/bottom clearance so scaled year numbers never clip
-const colWidth = 395;
-const startX = 64;
-const totalWidth = startX + (items.length - 1) * colWidth + 460;
-const canvasHeight = 580;
+// 3D Perspective geometry settings: pulled-back perspective with generous pole height & top/bottom margins
+const colWidth = 365;
+const startX = 85;
+const totalWidth = startX + (items.length - 1) * colWidth + 420;
+const canvasHeight = 520;
 
 // Ground line: perspective line receding from lower-left up towards background right
-const lineStartY = 520;
-const lineEndY = 380;
+const lineStartY = 455;
+const lineEndY = 355;
 const slope = (lineEndY - lineStartY) / (totalWidth - 100);
 
 // Milestones positioned along the 3D perspective floor
 const milestones = items.map((item, index) => {
   const x = startX + index * colWidth;
   const yGround = Math.round(lineStartY + slope * x);
-  // Dynamic pole heights stepping with perspective cadence (shifted down for top clearance)
-  const yTopOffsets = [120, 96, 112, 90, 104, 84];
+  // Dynamic pole heights stepping with perspective cadence (all >= 295px tall, well below top shadow)
+  const yTopOffsets = [100, 84, 96, 78, 88, 72];
   const yTop = yTopOffsets[index % yTopOffsets.length];
   return {
     ...item,
@@ -93,7 +93,7 @@ const milestones = items.map((item, index) => {
         height: `${canvasHeight}px`
       }}
     >
-      <!-- Background SVG: Ground seam, realistic 3D floor cast shadows, base plates, vertical flagpoles -->
+      <!-- Background SVG: Ground seam, realistic 3D floor cast shadows, and base discs -->
       <svg
         class="absolute inset-0 w-full h-full pointer-events-none"
         width={totalWidth}
@@ -221,115 +221,92 @@ const milestones = items.map((item, index) => {
             />
           </g>
         ))}
-
-        <!-- 4. Vertical Colored Poles / Flagpoles -->
-        {milestones.map((m) => (
-          <g>
-            <!-- Shadow edge on right of pole for 3D cylindrical volume -->
-            <line
-              x1={m.x + 1}
-              y1={m.yTop + 22}
-              x2={m.x + 1}
-              y2={m.yGround}
-              stroke="rgba(0,0,0,0.25)"
-              stroke-width="5"
-              stroke-linecap="round"
-            />
-            <!-- Main vertical colored pole -->
-            <line
-              x1={m.x}
-              y1={m.yTop + 22}
-              x2={m.x}
-              y2={m.yGround}
-              stroke={m.color}
-              stroke-width="4.5"
-              stroke-linecap="round"
-            />
-            <!-- Cylindrical highlight reflection down left side of pole -->
-            <line
-              x1={m.x - 1}
-              y1={m.yTop + 28}
-              x2={m.x - 1}
-              y2={m.yGround - 3}
-              stroke="rgba(255,255,255,0.5)"
-              stroke-width="1.2"
-            />
-          </g>
-        ))}
       </svg>
 
-      <!-- HTML Floating Content: Giant Bold Year & Clean Floating Typography -->
+      <!-- HTML Floating Content: Vertical Flagpole + Giant Bold Year + Spaced Typography (anchored at disc base) -->
       {milestones.map((m) => (
         <div
           data-milestone-node={m.index}
           data-milestone-x={m.x}
           data-milestone-color={m.color}
           data-milestone-year={m.year}
-          class="milestone-node absolute flex flex-col items-start transition-transform duration-200 origin-bottom"
+          class="milestone-node absolute flex flex-col items-start transition-transform duration-200 origin-bottom-left"
           style={{
-            left: `${m.x - 2}px`,
-            top: `${m.yTop - 28}px`,
-            width: '280px',
+            left: `${m.x}px`,
+            bottom: `${canvasHeight - m.yGround}px`,
+            height: `${m.height}px`,
+            width: '265px',
             opacity: 1
           }}
         >
-          <!-- Giant Bold Year Header (anchored at top of vertical pole) -->
+          <!-- Giant Bold Year Header (anchored cleanly above the flagpole) -->
           <div
-            class="milestone-year-text text-4xl sm:text-5xl font-black tracking-tight leading-none mb-2.5 select-none flex items-baseline drop-shadow-sm transition-all duration-200"
+            class="milestone-year-text text-3xl sm:text-4xl font-black tracking-tight leading-none mb-3 -ml-1 select-none flex items-baseline drop-shadow-sm transition-all duration-200 origin-bottom-left"
             style={{ color: m.color }}
           >
             {m.year}
           </div>
 
-          <!-- Clean Floating Text Block placed immediately to the right of the vertical pole -->
-          <div class="ml-4 w-full flex flex-col pr-1">
-            <!-- Period & Role Tag -->
-            <div class="flex items-center gap-1.5 mb-1.5">
-              <span
-                class="inline-block text-[10.5px] font-mono font-bold uppercase tracking-wider px-2 py-0.5 rounded"
-                style={{
-                  backgroundColor: `${m.color}18`,
-                  color: m.color
-                }}
-              >
-                {m.period}
-              </span>
-              <span class="text-[10px] text-slate-400 dark:text-slate-500 font-semibold">{m.type}</span>
-            </div>
+          <!-- Flagpole + Content Row: flagpole anchors directly down into the ground disc socket -->
+          <div class="relative flex-1 w-full">
+            <!-- 3D Cylindrical Flagpole (scales seamlessly with its milestone) -->
+            <div
+              class="pointer-events-none absolute left-[-2px] top-0 bottom-0 w-[4.5px] rounded-full"
+              style={{
+                background: `linear-gradient(to right, rgba(255,255,255,0.45) 0%, ${m.color} 35%, ${m.color} 72%, rgba(0,0,0,0.28) 100%)`
+              }}
+            ></div>
 
-            <!-- Role Title -->
-            <h4 class="text-xs sm:text-sm font-extrabold uppercase tracking-wide text-slate-900 dark:text-white leading-snug mb-1">
-              {m.role}
-            </h4>
-
-            <!-- Company -->
-            <p class="text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-1.5">
-              {m.company}
-            </p>
-
-            <!-- Description -->
-            <p class="text-[11.5px] text-slate-600 dark:text-slate-300 leading-relaxed mb-2.5">
-              {m.description}
-            </p>
-
-            <!-- Key Achievement -->
-            {m.achievements[0] && (
-              <div class="flex items-start gap-1.5 text-[10.5px] text-slate-600 dark:text-slate-300 mb-2.5 leading-normal">
+            <!-- Clean Floating Text Block with generous separation from the flagpole -->
+            <div class="pl-7 w-full flex flex-col pr-1">
+              <!-- Period & Role Tag -->
+              <div class="flex items-center gap-1.5 mb-1.5">
                 <span
-                  class="inline-block w-1.5 h-1.5 rounded-full mt-1 shrink-0"
-                  style={{ backgroundColor: m.color }}
-                ></span>
-                <span class="line-clamp-2">{m.achievements[0]}</span>
-              </div>
-            )}
-
-            <!-- Tech Pills -->
-            <div class="flex flex-wrap gap-1.5">
-              {m.technologies.slice(0, 3).map((tech) => (
-                <span class="rounded bg-slate-200/70 dark:bg-slate-800/80 px-2 py-0.5 text-[10px] font-semibold text-slate-700 dark:text-slate-300">
-                  {tech}
+                  class="inline-block text-[10px] font-mono font-bold uppercase tracking-wider px-2 py-0.5 rounded"
+                  style={{
+                    backgroundColor: `${m.color}18`,
+                    color: m.color
+                  }}
+                >
+                  {m.period}
                 </span>
-              ))}
+                <span class="text-[9.5px] text-slate-400 dark:text-slate-500 font-semibold">{m.type}</span>
+              </div>
+
+              <!-- Role Title -->
+              <h4 class="text-xs sm:text-[13px] font-extrabold uppercase tracking-wide text-slate-900 dark:text-white leading-snug mb-1">
+                {m.role}
+              </h4>
+
+              <!-- Company -->
+              <p class="text-[10.5px] font-semibold text-slate-500 dark:text-slate-400 mb-1.5">
+                {m.company}
+              </p>
+
+              <!-- Description -->
+              <p class="text-[11px] text-slate-600 dark:text-slate-300 leading-relaxed mb-2">
+                {m.description}
+              </p>
+
+              <!-- Key Achievement -->
+              {m.achievements[0] && (
+                <div class="flex items-start gap-1.5 text-[10px] text-slate-600 dark:text-slate-300 mb-2 leading-normal">
+                  <span
+                    class="inline-block w-1.5 h-1.5 rounded-full mt-1 shrink-0"
+                    style={{ backgroundColor: m.color }}
+                  ></span>
+                  <span class="line-clamp-2">{m.achievements[0]}</span>
+                </div>
+              )}
+
+              <!-- Tech Pills -->
+              <div class="flex flex-wrap gap-1">
+                {m.technologies.slice(0, 3).map((tech) => (
+                  <span class="rounded bg-slate-200/70 dark:bg-slate-800/80 px-2 py-0.5 text-[9.5px] font-semibold text-slate-700 dark:text-slate-300">
+                    {tech}
+                  </span>
+                ))}
+              </div>
             </div>
           </div>
         </div>
@@ -393,8 +370,8 @@ const milestones = items.map((item, index) => {
           const maxDist = trackRect.width * 0.48;
           const factor = Math.max(0, Math.min(1, 1 - dist / maxDist));
           
-          // In focus: scales up to 1.12x; others sit at 0.94x for natural depth
-          const scale = 0.94 + factor * 0.18;
+          // Pulled-back perspective: background milestones sit at 0.84x, focused comes forward to 1.00x
+          const scale = 0.84 + factor * 0.16;
           const zIndex = Math.round(factor * 30) + 1;
 
           node.style.transform = `scale(${scale})`;
