@@ -1,0 +1,212 @@
+// src/data/portfolioData.ts
+
+export interface Project {
+  title: string;
+  badge?: string;
+  description: string;
+  tags: string[];
+  github: string;
+  live: string;
+  theme?: string;
+  icon?: string;
+}
+
+export interface SkillCategory {
+  category: string;
+  items: string[];
+}
+
+export interface TimelineItem {
+  year: string;
+  period: string;
+  role: string;
+  company: string;
+  type: string;
+  color: string;
+  description: string;
+  achievements: string[];
+  technologies: string[];
+}
+
+export interface Certificate {
+  title: string;
+  issuer: string;
+  date: string;
+  credentialId: string;
+  credentialUrl: string;
+  description: string;
+  skills: string[];
+}
+
+// AI Engineer Profile Data
+export const aiProjects: Project[] = [
+  {
+    title: "CapoPus — AI Speech & Voice Workspace",
+    badge: "Live Desktop Platform • capopus.com",
+    description: "Desktop workspace for real-time speech dictation, smart audio clips, and automated subtitle generation powered by an async FastAPI backend.",
+    tags: ["FastAPI", "Python", "Whisper", "Voice AI", "Desktop Apps", "Astro"],
+    github: "https://github.com/Elhussien-Mhmd/capopus-api",
+    live: "https://capopus.com",
+    theme: "capopus",
+    icon: "/icons/capopus.svg"
+  },
+  {
+    title: "Fakrly — Generative AI Office Suite",
+    badge: "AI Document & Slide Generator",
+    description: "AI productivity workspace that turns natural language prompts into complete, editable presentations (.pptx) and documents (.docx) with multi-model LLM routing.",
+    tags: ["Claude API", "OpenAI GPT", "LLM Routing", "TypeScript", "React", "Yjs", "Docker"],
+    github: "https://github.com/El-husien/fakrly-workspace",
+    live: "https://github.com/El-husien/fakrly-workspace",
+    theme: "fakrly",
+    icon: "/icons/fakrly.svg"
+  }
+];
+
+export const aiSkills: SkillCategory[] = [
+  {
+    category: "Applied AI & LLM Orchestration",
+    items: ["AI Agents", "Prompt Engineering", "RAG Pipelines", "Tool & Function Calling", "OpenAI / Anthropic / Gemini APIs", "Structured Outputs", "LangChain / LlamaIndex", "Hugging Face"]
+  },
+  {
+    category: "Model Deployment & Edge Runtimes",
+    items: ["ONNX Runtime", "TensorRT", "Ollama / vLLM", "YOLO / OpenCV", "Edge Inference", "TensorFlow Lite", "Quantization & Pruning"]
+  },
+  {
+    category: "Software & Systems Architecture",
+    items: ["Python", "FastAPI", "Docker", "Linux / Bash", "Vector Databases", "Git & GitHub", "REST APIs", "CI / CD"]
+  },
+  {
+    category: "Hardware & Edge Perception Integration",
+    items: ["ROS 2 Integration", "Camera Pipelines", "Edge Accelerators (Jetson)", "Serial Telemetry", "Autonomous Perception"]
+  }
+];
+
+// Career Timeline Data - AI Focus (Chronological: Left to Right)
+export const aiTimeline: TimelineItem[] = [
+  {
+    year: "2021",
+    period: "2021 — 2022",
+    role: "AI Software & Research Intern",
+    company: "Academic & Tech Lab",
+    type: "Research & Modeling",
+    color: "#ef4444",
+    description: "Explored foundational machine learning pipelines, feature engineering, and automated Python data modeling workflows.",
+    achievements: [
+      "Built exploratory data analysis notebooks and predictive model evaluation scripts in Python."
+    ],
+    technologies: ["Python", "NumPy", "Pandas", "Scikit-Learn"]
+  },
+  {
+    year: "2022",
+    period: "2022 — 2023",
+    role: "Software Developer & ML Integration",
+    company: "Tech Solutions",
+    type: "Software Engineering",
+    color: "#f97316",
+    description: "Built backend services, API integrations, and automated pipelines connecting cloud AI services with end-user interfaces.",
+    achievements: [
+      "Developed high-throughput REST APIs in Python/FastAPI for asynchronous inference requests.",
+      "Implemented data validation pipelines, automated caching, and robust database storage.",
+      "Collaborated across hardware and software teams to connect IoT sensor feeds with AI inference services."
+    ],
+    technologies: ["Python", "FastAPI", "PostgreSQL", "REST APIs"]
+  },
+  {
+    year: "2023",
+    period: "2023 — 2024",
+    role: "Applied AI & Computer Vision Developer",
+    company: "Intelligent Systems Lab",
+    type: "Engineering",
+    color: "#22c55e",
+    description: "Integrated pre-trained vision-language models and object detection pipelines into real-time applications and automated inspection systems.",
+    achievements: [
+      "Designed real-time video stream detection pipelines with OpenCV and YOLO, streaming telemetry via WebSocket and REST APIs.",
+      "Implemented structured schema extraction from multimodal inputs using LLM function calling and prompt engineering.",
+      "Optimized model inference latency and containerized deployment pipelines using Docker."
+    ],
+    technologies: ["Python", "Computer Vision", "YOLO", "OpenCV"]
+  },
+  {
+    year: "2024",
+    period: "2024 — 2025",
+    role: "AI Systems & Solutions Engineer",
+    company: "AI & Autonomous Tech",
+    type: "Engineering",
+    color: "#06b6d4",
+    description: "Architecting production agentic workflows, dynamic tool calling pipelines, and high-precision RAG systems on top of state-of-the-art foundation models.",
+    achievements: [
+      "Engineered multi-agent task orchestration system with tool calling and structured outputs, reducing operational turnaround by 40%.",
+      "Deployed quantized YOLO and computer vision models on edge runtimes (ONNX Runtime / TensorRT) for sub-15ms visual inference.",
+      "Built resilient semantic search and reranking pipelines handling thousands of documents with vector databases."
+    ],
+    technologies: ["AI Agents", "Python", "FastAPI", "RAG"]
+  },
+  {
+    year: "2025",
+    period: "2025 — 2026",
+    role: "Lead Applied AI & Agent Workflows Engineer",
+    company: "Production AI Platforms",
+    type: "AI Architecture",
+    color: "#3b82f6",
+    description: "Directing end-to-end production architecture for real-time generative speech workflows, multi-model document generation, and high-availability AI systems.",
+    achievements: [
+      "Engineered CapoPus real-time voice dictation & subtitle engine handling multi-model token routing.",
+      "Architected Fakrly collaborative multi-model presentation & document synthesis workspace.",
+      "Implemented cost-optimization routing strategies saving 50%+ on frontier LLM token usage."
+    ],
+    technologies: ["Claude API", "OpenAI GPT", "FastAPI", "Astro"]
+  },
+  {
+    year: "2026",
+    period: "2026 — Present",
+    role: "Principal Autonomous AI & Systems Lead",
+    company: "Frontier Intelligence Labs",
+    type: "Autonomous Systems",
+    color: "#8b5cf6",
+    description: "Pioneering real-time multi-agent self-healing architectures, dynamic reasoning loops, and local multimodal edge models.",
+    achievements: [
+      "Architecting low-latency local inference agents with speculative decoding and structured schemas."
+    ],
+    technologies: ["Autonomous Agents", "Edge AI", "vLLM", "Tool Calling"]
+  }
+];
+
+// Certificates & Specializations Data - AI Profile
+export const aiCertificates: Certificate[] = [
+  {
+    title: "Deep Learning Specialization",
+    issuer: "DeepLearning.AI",
+    date: "2023",
+    credentialId: "DLAI-DL-84920",
+    credentialUrl: "https://coursera.org",
+    description: "Mastered foundational neural networks, deep CNN architectures, sequence models (RNN / Transformers), and hyperparameter optimization.",
+    skills: ["Deep Learning", "Neural Networks", "TensorFlow", "Hyperparameter Tuning"]
+  },
+  {
+    title: "Generative AI with Large Language Models",
+    issuer: "DeepLearning.AI & AWS",
+    date: "2024",
+    credentialId: "GENAI-LLM-39104",
+    credentialUrl: "https://coursera.org",
+    description: "Transformer mechanics, fine-tuning foundation models with PEFT & LoRA, RLHF alignment, and multi-model agentic tool calling.",
+    skills: ["LLMs", "PEFT / LoRA", "Prompt Tuning", "Vector RAG", "LangChain"]
+  },
+  {
+    title: "Accelerating End-to-End AI Pipelines with TensorRT",
+    issuer: "NVIDIA Deep Learning Institute",
+    date: "2024",
+    credentialId: "NV-DLI-98214",
+    credentialUrl: "https://nvidia.com",
+    description: "Model graph optimization, FP16/INT8 post-training quantization, and low-latency edge deployment using TensorRT and ONNX Runtime.",
+    skills: ["TensorRT", "ONNX Runtime", "CUDA", "Edge AI", "Quantization"]
+  },
+  {
+    title: "Machine Learning Engineering for Production (MLOps)",
+    issuer: "DeepLearning.AI",
+    date: "2023",
+    credentialId: "DLAI-MLOPS-50123",
+    credentialUrl: "https://coursera.org",
+    description: "Continuous ML pipelines, data drift detection, automated schema validation, and high-availability model serving using FastAPI and Docker.",
+    skills: ["MLOps", "Model Serving", "Docker", "FastAPI", "Data Validation"]
+  }
+];

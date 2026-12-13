@@ -1,0 +1,46 @@
+---
+// src/pages/skills.astro
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { aiSkills } from '../data/portfolioData';
+---
+
+<BaseLayout
+  title="Skills & Technologies | Elhussien Muhammad"
+  description="Technical skills matrix in Applied AI, LLM orchestration, RAG pipelines, computer vision, and edge model deployment."
+>
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-24">
+    
+    <!-- AI Skills -->
+    <div>
+      <div class="mb-12">
+        <h1 class="text-xs font-semibold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">Technical Expertise</h1>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white mt-2">
+          AI & Software Engineering Skills
+        </h2>
+        <p class="mt-3 text-base text-slate-600 dark:text-slate-300 max-w-2xl leading-relaxed">
+          Comprehensive stack spanning frontier LLM orchestration, edge model acceleration, vector search architectures, and production backend services.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+        {aiSkills.map((cat) => (
+          <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60 p-8 transition-all hover:border-slate-300 dark:hover:border-slate-700 hover:shadow-md">
+            <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-6 flex items-center gap-2.5">
+              <span class="w-2.5 h-2.5 rounded-full bg-indigo-500"></span>
+              {cat.category}
+            </h3>
+            <div class="flex flex-wrap gap-2.5">
+              {cat.items.map((skill) => (
+                <span class="rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 px-3.5 py-2 text-xs font-medium text-slate-800 dark:text-slate-200 shadow-2xs hover:border-indigo-500/50 transition-colors">
+                  {skill}
+                </span>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+
+  </div>
+</BaseLayout>
+

@@ -1,0 +1,28 @@
+---
+// src/pages/experience.astro
+import BaseLayout from '../layouts/BaseLayout.astro';
+import HorizontalTimeline from '../components/HorizontalTimeline.astro';
+import { aiTimeline } from '../data/portfolioData';
+---
+
+<BaseLayout
+  title="Experience & Milestones | Elhussien Muhammad"
+  description="Career journey, milestones, and engineering roles in Applied AI and intelligent systems."
+>
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 py-16 sm:py-24">
+    
+    <!-- AI Experience Horizontal Timeline -->
+    <div>
+      <HorizontalTimeline
+        id="ai-timeline"
+        badge="Career Journey"
+        title="Work Experience & Milestones"
+        subtitle="Chronological trajectory, production deployments, and engineering milestones in Applied AI (2021 — 2026)."
+        items={aiTimeline}
+        theme="indigo"
+      />
+    </div>
+
+  </div>
+</BaseLayout>
+

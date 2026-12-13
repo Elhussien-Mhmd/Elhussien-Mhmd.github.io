@@ -1,0 +1,449 @@
+---
+// src/components/HorizontalTimeline.astro
+interface TimelineItem {
+  year: string;
+  period: string;
+  role: string;
+  company: string;
+  type: string;
+  color: string;
+  description: string;
+  achievements: string[];
+  technologies: string[];
+}
+
+interface Props {
+  id: string;
+  badge: string;
+  title: string;
+  subtitle: string;
+  items: TimelineItem[];
+  theme?: "indigo" | "cyan";
+}
+
+const { id, badge, title, subtitle, items, theme = "indigo" } = Astro.props;
+
+const isCyan = theme === "cyan";
+const accentText = isCyan ? "text-cyan-600 dark:text-cyan-400" : "text-indigo-600 dark:text-indigo-400";
+
+// 3D Perspective geometry settings: large spacing between each year and generous right padding
+const colWidth = 440;
+const startX = 80;
+const totalWidth = startX + (items.length - 1) * colWidth + 480;
+const canvasHeight = 520;
+
+// Ground line: perspective line receding from lower-left up towards background right
+const lineStartY = 455;
+const lineEndY = 315;
+const slope = (lineEndY - lineStartY) / (totalWidth - 100);
+
+// Milestones positioned along the 3D perspective floor
+const milestones = items.map((item, index) => {
+  const x = startX + index * colWidth;
+  const yGround = Math.round(lineStartY + slope * x);
+  // Dynamic pole heights stepping with perspective cadence
+  const yTopOffsets = [55, 32, 48, 26, 40, 20];
+  const yTop = yTopOffsets[index % yTopOffsets.length];
+  return {
+    ...item,
+    x,
+    yGround,
+    yTop,
+    height: yGround - yTop,
+    index
+  };
+});
+---
+
+<div class="perspective-timeline-section w-full select-none" data-timeline-id={id}>
+  <!-- Section Header -->
+  <div class="mb-6">
+    <h2 class={`text-xs font-semibold uppercase tracking-wider ${accentText}`}>{badge}</h2>
+    <h3 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mt-1">{title}</h3>
+    <p class="mt-1 text-sm text-slate-600 dark:text-slate-400 max-w-xl">{subtitle}</p>
+  </div>
+
+  <!-- Perspective 3D Timeline Stage (Floating Directly on Page, No harsh cut edges) -->
+  <div
+    class="timeline-track relative overflow-x-auto overflow-y-hidden select-none cursor-grab active:cursor-grabbing [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden py-4"
+    tabindex="0"
+    role="region"
+    aria-label="3D perspective career timeline"
+  >
+    <!-- 3D Perspective Plane Canvas -->
+    <div
+      class="relative"
+      style={{
+        width: `${totalWidth}px`,
+        height: `${canvasHeight}px`
+      }}
+    >
+      <!-- Background SVG: Ground seam, realistic 3D floor cast shadows, base plates, vertical flagpoles -->
+      <svg
+        class="absolute inset-0 w-full h-full pointer-events-none"
+        width={totalWidth}
+        height={canvasHeight}
+        viewBox={`0 0 ${totalWidth} ${canvasHeight}`}
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <defs>
+          <!-- Soft blur filter for realistic floor shadows -->
+          <filter id={`shadow-blur-${id}`} x="-30%" y="-30%" width="160%" height="160%">
+            <feGaussianBlur in="SourceGraphic" stdDeviation="5" />
+          </filter>
+
+          <!-- Disc foot soft shadow -->
+          <filter id={`disc-shadow-${id}`} x="-40%" y="-40%" width="180%" height="180%">
+            <feGaussianBlur in="SourceGraphic" stdDeviation="3.5" />
+          </filter>
+
+          <!-- Perspective shadow gradient: dense at pole base, smoothly fading along floor depth -->
+          <linearGradient id={`shadow-grad-${id}`} x1="0" y1="1" x2="1" y2="0">
+            <stop offset="0%" stop-color="#090d16" stop-opacity="0.38" />
+            <stop offset="35%" stop-color="#0f172a" stop-opacity="0.22" />
+            <stop offset="75%" stop-color="#1e293b" stop-opacity="0.08" />
+            <stop offset="100%" stop-color="#1e293b" stop-opacity="0.0" />
+          </linearGradient>
+
+          <!-- Ground seam soft underglow -->
+          <linearGradient id={`ground-grad-${id}`} x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#94a3b8" stop-opacity="0.85" />
+            <stop offset="50%" stop-color="#cbd5e1" stop-opacity="0.95" />
+            <stop offset="100%" stop-color="#94a3b8" stop-opacity="0.6" />
+          </linearGradient>
+        </defs>
+
+        <!-- 1. The Perspective Ground Rail (runs diagonally from front-left into back-right depth) -->
+        <!-- Soft shadow underneath the rail -->
+        <line
+          x1="10"
+          y1={lineStartY + 3}
+          x2={totalWidth - 10}
+          y2={lineEndY + 3}
+          stroke="rgba(0,0,0,0.08)"
+          stroke-width="6"
+          stroke-linecap="round"
+        />
+        <!-- Main Ground Line -->
+        <line
+          x1="10"
+          y1={lineStartY}
+          x2={totalWidth - 10}
+          y2={lineEndY}
+          stroke={`url(#ground-grad-${id})`}
+          stroke-width="3.5"
+          stroke-linecap="round"
+          class="dark:stroke-slate-700"
+        />
+
+        <!-- 2. Realistic 3D Cast Shadows: Receding diagonally up and right into background floor depth -->
+        {milestones.map((m) => {
+          const shadowLenX = 95;
+          const shadowLenY = -70;
+          return (
+            <g filter={`url(#shadow-blur-${id})`}>
+              <!-- Elliptical footprint contact shadow -->
+              <ellipse
+                cx={m.x + 18}
+                cy={m.yGround - 11}
+                rx="24"
+                ry="8.5"
+                fill="rgba(0,0,0,0.22)"
+              />
+              <!-- Diagonal pole cast shadow spreading across floor into distance -->
+              <path
+                d={`M ${m.x - 3.5} ${m.yGround} L ${m.x + shadowLenX} ${m.yGround + shadowLenY} L ${m.x + shadowLenX + 16} ${m.yGround + shadowLenY + 7} L ${m.x + 3.5} ${m.yGround} Z`}
+                fill={`url(#shadow-grad-${id})`}
+              />
+            </g>
+          );
+        })}
+
+        <!-- 3. Elliptical 3D Base Plates (Foot Discs anchored on the Ground Seam) -->
+        {milestones.map((m) => (
+          <g>
+            <!-- Soft base contact drop shadow -->
+            <ellipse
+              cx={m.x + 2}
+              cy={m.yGround + 2.5}
+              rx="20"
+              ry="7"
+              fill="rgba(0,0,0,0.20)"
+              filter={`url(#disc-shadow-${id})`}
+            />
+            <!-- Dark 3D rim edge under disc -->
+            <ellipse
+              cx={m.x}
+              cy={m.yGround + 1.2}
+              rx="18"
+              ry="6.5"
+              fill="rgba(0,0,0,0.35)"
+            />
+            <!-- Colored Base Disc Top Face -->
+            <ellipse
+              cx={m.x}
+              cy={m.yGround}
+              rx="18"
+              ry="6"
+              fill={m.color}
+            />
+            <!-- Inner gloss highlight ring -->
+            <ellipse
+              cx={m.x}
+              cy={m.yGround - 1.2}
+              rx="11"
+              ry="3"
+              fill="rgba(255,255,255,0.45)"
+            />
+            <!-- Center mounting socket -->
+            <ellipse
+              cx={m.x}
+              cy={m.yGround - 0.5}
+              rx="4"
+              ry="1.6"
+              fill="rgba(0,0,0,0.4)"
+            />
+          </g>
+        ))}
+
+        <!-- 4. Vertical Colored Poles / Flagpoles -->
+        {milestones.map((m) => (
+          <g>
+            <!-- Shadow edge on right of pole for 3D cylindrical volume -->
+            <line
+              x1={m.x + 1}
+              y1={m.yTop + 22}
+              x2={m.x + 1}
+              y2={m.yGround}
+              stroke="rgba(0,0,0,0.25)"
+              stroke-width="5"
+              stroke-linecap="round"
+            />
+            <!-- Main vertical colored pole -->
+            <line
+              x1={m.x}
+              y1={m.yTop + 22}
+              x2={m.x}
+              y2={m.yGround}
+              stroke={m.color}
+              stroke-width="4.5"
+              stroke-linecap="round"
+            />
+            <!-- Cylindrical highlight reflection down left side of pole -->
+            <line
+              x1={m.x - 1}
+              y1={m.yTop + 28}
+              x2={m.x - 1}
+              y2={m.yGround - 3}
+              stroke="rgba(255,255,255,0.5)"
+              stroke-width="1.2"
+            />
+          </g>
+        ))}
+      </svg>
+
+      <!-- HTML Floating Content: Giant Bold Year & Clean Floating Typography -->
+      {milestones.map((m) => (
+        <div
+          data-milestone-node={m.index}
+          data-milestone-x={m.x}
+          data-milestone-color={m.color}
+          data-milestone-year={m.year}
+          class="milestone-node absolute flex flex-col items-start transition-transform duration-200 origin-bottom"
+          style={{
+            left: `${m.x - 2}px`,
+            top: `${m.yTop - 28}px`,
+            width: '280px',
+            opacity: 1
+          }}
+        >
+          <!-- Giant Bold Year Header (anchored at top of vertical pole) -->
+          <div
+            class="milestone-year-text text-4xl sm:text-5xl font-black tracking-tight leading-none mb-2.5 select-none flex items-baseline drop-shadow-sm transition-all duration-200"
+            style={{ color: m.color }}
+          >
+            {m.year}
+          </div>
+
+          <!-- Clean Floating Text Block placed immediately to the right of the vertical pole -->
+          <div class="ml-4 w-full flex flex-col pr-1">
+            <!-- Period & Role Tag -->
+            <div class="flex items-center gap-1.5 mb-1.5">
+              <span
+                class="inline-block text-[10.5px] font-mono font-bold uppercase tracking-wider px-2 py-0.5 rounded"
+                style={{
+                  backgroundColor: `${m.color}18`,
+                  color: m.color
+                }}
+              >
+                {m.period}
+              </span>
+              <span class="text-[10px] text-slate-400 dark:text-slate-500 font-semibold">{m.type}</span>
+            </div>
+
+            <!-- Role Title -->
+            <h4 class="text-xs sm:text-sm font-extrabold uppercase tracking-wide text-slate-900 dark:text-white leading-snug mb-1">
+              {m.role}
+            </h4>
+
+            <!-- Company -->
+            <p class="text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-1.5">
+              {m.company}
+            </p>
+
+            <!-- Description -->
+            <p class="text-[11.5px] text-slate-600 dark:text-slate-300 leading-relaxed mb-2.5">
+              {m.description}
+            </p>
+
+            <!-- Key Achievement -->
+            {m.achievements[0] && (
+              <div class="flex items-start gap-1.5 text-[10.5px] text-slate-600 dark:text-slate-300 mb-2.5 leading-normal">
+                <span
+                  class="inline-block w-1.5 h-1.5 rounded-full mt-1 shrink-0"
+                  style={{ backgroundColor: m.color }}
+                ></span>
+                <span class="line-clamp-2">{m.achievements[0]}</span>
+              </div>
+            )}
+
+            <!-- Tech Pills -->
+            <div class="flex flex-wrap gap-1.5">
+              {m.technologies.slice(0, 3).map((tech) => (
+                <span class="rounded bg-slate-200/70 dark:bg-slate-800/80 px-2 py-0.5 text-[10px] font-semibold text-slate-700 dark:text-slate-300">
+                  {tech}
+                </span>
+              ))}
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</div>
+
+<script is:inline>
+  function setupInteractivePerspectiveTimeline() {
+    const sections = document.querySelectorAll('.perspective-timeline-section');
+
+    sections.forEach((section) => {
+      if (section.hasAttribute('data-initialized')) return;
+      section.setAttribute('data-initialized', 'true');
+
+      const track = section.querySelector('.timeline-track');
+      const nodes = section.querySelectorAll('.milestone-node');
+
+      if (!track || nodes.length === 0) return;
+
+      // Update 3D depth focus: All cards stay 100% visible and clear (no low opacity, no blur)
+      // The card closest to focus point scales larger to stand out prominently
+      function updateDepthFocus() {
+        if (!track) return;
+        const trackRect = track.getBoundingClientRect();
+        const focusPoint = trackRect.left + trackRect.width * 0.38;
+
+        nodes.forEach((node) => {
+          const nodeRect = node.getBoundingClientRect();
+          const nodeCenter = nodeRect.left + nodeRect.width * 0.45;
+          const dist = Math.abs(focusPoint - nodeCenter);
+
+          // Focus factor: 1.0 directly in primary viewport focal area
+          const maxDist = trackRect.width * 0.48;
+          const factor = Math.max(0, Math.min(1, 1 - dist / maxDist));
+          
+          // In focus: scales up to 1.12x; others sit at 0.94x for natural depth
+          const scale = 0.94 + factor * 0.18;
+          const zIndex = Math.round(factor * 30) + 1;
+
+          node.style.transform = `scale(${scale})`;
+          node.style.opacity = '1';
+          node.style.zIndex = `${zIndex}`;
+          node.style.filter = 'none';
+
+          const yearEl = node.querySelector('.milestone-year-text');
+          if (yearEl) {
+            if (factor > 0.65) {
+              yearEl.style.transform = 'scale(1.06)';
+            } else {
+              yearEl.style.transform = 'scale(1)';
+            }
+          }
+        });
+      }
+
+      // 1. Natural Horizontal Wheel Scroll: Translates mouse wheel vertical movement to horizontal timeline navigation
+      function handleWheel(e) {
+        if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
+          const isScrollingDown = e.deltaY > 0;
+          const isScrollingUp = e.deltaY < 0;
+
+          const maxScroll = track.scrollWidth - track.clientWidth - 4;
+          const canScrollRight = track.scrollLeft < maxScroll;
+          const canScrollLeft = track.scrollLeft > 4;
+
+          if ((isScrollingDown && canScrollRight) || (isScrollingUp && canScrollLeft)) {
+            e.preventDefault();
+            track.scrollLeft += e.deltaY * 1.35;
+            updateDepthFocus();
+          }
+        }
+      }
+
+      section.addEventListener('wheel', handleWheel, { passive: false });
+
+      // 2. Native scroll listener
+      let isScrolling = false;
+      track.addEventListener('scroll', () => {
+        if (!isScrolling) {
+          window.requestAnimationFrame(() => {
+            updateDepthFocus();
+            isScrolling = false;
+          });
+          isScrolling = true;
+        }
+      }, { passive: true });
+
+      // 3. Mouse drag-to-scroll support
+      let isDown = false;
+      let startX = 0;
+      let scrollLeft = 0;
+
+      track.addEventListener('mousedown', (e) => {
+        isDown = true;
+        track.classList.add('cursor-grabbing');
+        track.classList.remove('cursor-grab');
+        startX = e.pageX - track.offsetLeft;
+        scrollLeft = track.scrollLeft;
+      });
+
+      window.addEventListener('mouseup', () => {
+        if (isDown) {
+          isDown = false;
+          track.classList.remove('cursor-grabbing');
+          track.classList.add('cursor-grab');
+        }
+      });
+
+      track.addEventListener('mousemove', (e) => {
+        if (!isDown) return;
+        e.preventDefault();
+        const x = e.pageX - track.offsetLeft;
+        const walk = (x - startX) * 1.5;
+        track.scrollLeft = scrollLeft - walk;
+        updateDepthFocus();
+      });
+
+      // Initial focus calculation
+      updateDepthFocus();
+    });
+  }
+
+  // Run on first load and on view transitions
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', setupInteractivePerspectiveTimeline);
+  } else {
+    setupInteractivePerspectiveTimeline();
+  }
+  document.addEventListener('astro:after-swap', setupInteractivePerspectiveTimeline);
+</script>

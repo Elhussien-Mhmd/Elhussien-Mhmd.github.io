@@ -1,0 +1,26 @@
+@import "tailwindcss";
+
+/* Allow Tailwind's 'dark:' classes to trigger whenever the <html> tag has class="dark" */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Native browser adaptation (scrollbars, form inputs, canvas) */
+:root {
+    color-scheme: light dark;
+}
+
+:root.dark {
+    color-scheme: dark;
+}
+
+:root.light {
+    color-scheme: light;
+}
+
+/* Hide scrollbar utility for clean horizontal track */
+.no-scrollbar::-webkit-scrollbar {
+    display: none;
+}
+.no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
