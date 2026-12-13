@@ -174,39 +174,48 @@ export const aiTimeline: TimelineItem[] = [
 // Certificates & Specializations Data - AI Profile
 export const aiCertificates: Certificate[] = [
   {
-    title: "Deep Learning Specialization",
-    issuer: "DeepLearning.AI",
-    date: "2023",
-    credentialId: "DLAI-DL-84920",
-    credentialUrl: "https://coursera.org",
-    description: "Mastered foundational neural networks, deep CNN architectures, sequence models (RNN / Transformers), and hyperparameter optimization.",
-    skills: ["Deep Learning", "Neural Networks", "TensorFlow", "Hyperparameter Tuning"]
+    title: "Introduction to Generative AI",
+    issuer: "Google Cloud",
+    date: "Dec 2026",
+    credentialId: "SGK2SCPTA4QF",
+    credentialUrl: "https://www.coursera.org/account/accomplishments/verify/SGK2SCPTA4QF",
+    description: "Foundational concepts of generative AI, foundation models, transformer architectures, and how generative workflows differ from traditional machine learning.",
+    skills: ["Generative AI", "Foundation Models", "Google Cloud", "LLMs"]
   },
   {
-    title: "Generative AI with Large Language Models",
-    issuer: "DeepLearning.AI & AWS",
-    date: "2024",
-    credentialId: "GENAI-LLM-39104",
-    credentialUrl: "https://coursera.org",
-    description: "Transformer mechanics, fine-tuning foundation models with PEFT & LoRA, RLHF alignment, and multi-model agentic tool calling.",
-    skills: ["LLMs", "PEFT / LoRA", "Prompt Tuning", "Vector RAG", "LangChain"]
+    title: "Create a Comprehensive Project Plan from Scratch with AI",
+    issuer: "SkillsBooster Academy",
+    date: "Nov 2026",
+    credentialId: "2KZ6DKATUMCV",
+    credentialUrl: "https://www.coursera.org/account/accomplishments/verify/2KZ6DKATUMCV",
+    description: "Applied AI workflows for structured project scoping, milestone decomposition, risk analysis, and automated documentation synthesis.",
+    skills: ["Applied AI", "Workflow Automation", "AI Planning", "Prompting"]
   },
   {
-    title: "Accelerating End-to-End AI Pipelines with TensorRT",
-    issuer: "NVIDIA Deep Learning Institute",
-    date: "2024",
-    credentialId: "NV-DLI-98214",
-    credentialUrl: "https://nvidia.com",
-    description: "Model graph optimization, FP16/INT8 post-training quantization, and low-latency edge deployment using TensorRT and ONNX Runtime.",
-    skills: ["TensorRT", "ONNX Runtime", "CUDA", "Edge AI", "Quantization"]
+    title: "Decoding AI: A Deep Dive into AI Models and Predictions",
+    issuer: "University of Michigan",
+    date: "Oct 2026",
+    credentialId: "72HQPHFVCCK8",
+    credentialUrl: "https://www.coursera.org/account/accomplishments/verify/72HQPHFVCCK8",
+    description: "In-depth exploration of how AI and machine learning models learn patterns, evaluate predictions, and generalize across real-world datasets.",
+    skills: ["AI Models", "Machine Learning", "Predictive Modeling", "Evaluation"]
   },
   {
-    title: "Machine Learning Engineering for Production (MLOps)",
-    issuer: "DeepLearning.AI",
-    date: "2023",
-    credentialId: "DLAI-MLOPS-50123",
-    credentialUrl: "https://coursera.org",
-    description: "Continuous ML pipelines, data drift detection, automated schema validation, and high-availability model serving using FastAPI and Docker.",
-    skills: ["MLOps", "Model Serving", "Docker", "FastAPI", "Data Validation"]
+    title: "Start Writing Prompts like a Pro",
+    issuer: "Google",
+    date: "Jul 2026",
+    credentialId: "0V69SX49YAY6",
+    credentialUrl: "https://www.coursera.org/account/accomplishments/verify/0V69SX49YAY6",
+    description: "Structured prompt engineering techniques, iterative refinement, few-shot prompting, and constraint specification for reliable LLM outputs.",
+    skills: ["Prompt Engineering", "LLMs", "Few-Shot Prompting", "Google"]
+  },
+  {
+    title: "Building AI Agents: Automation and NLP Foundations",
+    issuer: "Coursera",
+    date: "Jun 2026",
+    credentialId: "PXLYWE8S1D04",
+    credentialUrl: "https://www.coursera.org/account/accomplishments/verify/PXLYWE8S1D04",
+    description: "Foundations of autonomous AI agents, natural language processing pipelines, tool-augmented reasoning, and workflow automation.",
+    skills: ["AI Agents", "NLP", "Automation", "LLM Workflows"]
   }
 ];
