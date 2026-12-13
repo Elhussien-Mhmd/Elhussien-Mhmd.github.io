@@ -1,4 +1,10 @@
 // src/data/portfolioData.ts
+import type { ImageMetadata } from 'astro';
+import certGenAi from '../assets/certificates/SGK2SCPTA4QF.jpg';
+import certProjectPlan from '../assets/certificates/2KZ6DKATUMCV.jpg';
+import certDecodingAi from '../assets/certificates/72HQPHFVCCK8.jpg';
+import certPrompts from '../assets/certificates/0V69SX49YAY6.jpg';
+import certAiAgents from '../assets/certificates/PXLYWE8S1D04.jpg';
 
 export interface Project {
   title: string;
@@ -36,6 +42,7 @@ export interface Certificate {
   credentialUrl: string;
   description: string;
   skills: string[];
+  image: ImageMetadata;
   featured?: boolean;
 }
 
@@ -181,7 +188,8 @@ export const aiCertificates: Certificate[] = [
     credentialId: "SGK2SCPTA4QF",
     credentialUrl: "https://www.coursera.org/account/accomplishments/verify/SGK2SCPTA4QF",
     description: "Foundational concepts of generative AI, foundation models, transformer architectures, and how generative workflows differ from traditional machine learning.",
-    skills: ["Generative AI", "Foundation Models", "Google Cloud", "LLMs"]
+    skills: ["Generative AI", "Foundation Models", "Google Cloud", "LLMs"],
+    image: certGenAi
   },
   {
     title: "Create a Comprehensive Project Plan from Scratch with AI",
@@ -190,7 +198,8 @@ export const aiCertificates: Certificate[] = [
     credentialId: "2KZ6DKATUMCV",
     credentialUrl: "https://www.coursera.org/account/accomplishments/verify/2KZ6DKATUMCV",
     description: "Applied AI workflows for structured project scoping, milestone decomposition, risk analysis, and automated documentation synthesis.",
-    skills: ["Workflow Automation", "AI Planning", "Prompt Engineering", "Generative AI"]
+    skills: ["Workflow Automation", "AI Planning", "Prompt Engineering", "Generative AI"],
+    image: certProjectPlan
   },
   {
     title: "Decoding AI: A Deep Dive into AI Models and Predictions",
@@ -200,6 +209,7 @@ export const aiCertificates: Certificate[] = [
     credentialUrl: "https://www.coursera.org/account/accomplishments/verify/72HQPHFVCCK8",
     description: "In-depth exploration of how AI and machine learning models learn patterns, evaluate predictions, and generalize across real-world datasets.",
     skills: ["Foundation Models", "Machine Learning", "Predictive Modeling", "Model Evaluation"],
+    image: certDecodingAi,
     featured: true
   },
   {
@@ -209,7 +219,8 @@ export const aiCertificates: Certificate[] = [
     credentialId: "0V69SX49YAY6",
     credentialUrl: "https://www.coursera.org/account/accomplishments/verify/0V69SX49YAY6",
     description: "Structured prompt engineering techniques, iterative refinement, few-shot prompting, and constraint specification for reliable LLM outputs.",
-    skills: ["Prompt Engineering", "LLMs", "Few-Shot Prompting", "Google"]
+    skills: ["Prompt Engineering", "LLMs", "Few-Shot Prompting", "Google"],
+    image: certPrompts
   },
   {
     title: "Building AI Agents: Automation and NLP Foundations",
@@ -219,6 +230,7 @@ export const aiCertificates: Certificate[] = [
     credentialUrl: "https://www.coursera.org/account/accomplishments/verify/PXLYWE8S1D04",
     description: "Foundations of autonomous AI agents, natural language processing pipelines, tool-augmented reasoning, and workflow automation.",
     skills: ["AI Agents", "NLP Foundations", "Workflow Automation", "Tool & Function Calling"],
+    image: certAiAgents,
     featured: true
   }
 ];
