@@ -14,7 +14,11 @@ const navLinks = [
 ];
 ---
 
-<header class="sticky top-0 z-50 backdrop-blur-md bg-white/85 dark:bg-slate-950/85 border-b border-slate-200 dark:border-slate-800 transition-colors">
+<header
+  transition:name="site-header"
+  transition:animate="none"
+  class="sticky top-0 z-50 backdrop-blur-md bg-white/85 dark:bg-slate-950/85 border-b border-slate-200 dark:border-slate-800 transition-colors"
+>
   <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
     <!-- Logo / Brand -->
     <a href="/" class="text-lg font-bold tracking-tight text-slate-900 dark:text-white hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors shrink-0">
@@ -22,19 +26,27 @@ const navLinks = [
     </a>
 
     <!-- Navigation links & Theme toggle -->
-    <nav class="flex items-center gap-3 sm:gap-5 text-sm font-medium">
+    <nav aria-label="Primary" class="flex items-center gap-2 sm:gap-3 text-sm font-medium">
       {navLinks.map((link) => {
         const isActive = normalizedPath === link.href;
         return (
           <a
             href={link.href}
-            class={`transition-colors py-1 px-1.5 rounded-md ${
+            aria-current={isActive ? "page" : undefined}
+            class={`relative isolate transition-colors py-1.5 px-2.5 rounded-lg ${
               isActive
-                ? "font-bold text-indigo-600 dark:text-indigo-400 bg-indigo-50/60 dark:bg-indigo-950/40"
+                ? "font-semibold text-indigo-600 dark:text-indigo-400"
                 : "text-slate-600 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-400"
             }`}
           >
-            {link.label}
+            {isActive && (
+              <span
+                transition:name="nav-active-pill"
+                aria-hidden="true"
+                class="absolute inset-0 -z-10 rounded-lg bg-indigo-50/90 dark:bg-indigo-950/60 border border-indigo-200/70 dark:border-indigo-800/60"
+              ></span>
+            )}
+            <span>{link.label}</span>
           </a>
         );
       })}

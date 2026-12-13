@@ -466,11 +466,16 @@ const milestones = items.map((item, index) => {
     });
   }
 
-  // Run on first load and on view transitions
+  // Run on first load and on Astro client view transitions
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', setupInteractivePerspectiveTimeline);
   } else {
     setupInteractivePerspectiveTimeline();
   }
-  document.addEventListener('astro:after-swap', setupInteractivePerspectiveTimeline);
+  if (!window.__timelineSwapRegistered) {
+    window.__timelineSwapRegistered = true;
+    document.addEventListener('astro:after-swap', () => {
+      setupInteractivePerspectiveTimeline();
+    });
+  }
 </script>

@@ -1,5 +1,6 @@
 ---
 // src/layouts/BaseLayout.astro
+import { ClientRouter } from 'astro:transitions';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import '../styles/global.css';
@@ -25,21 +26,32 @@ const {
     <meta name="description" content={description} />
     <meta name="color-scheme" content="light dark" />
     <title>{title}</title>
+    <ClientRouter />
     
-    <!-- Zero-FOUC script: runs immediately before body paints to set correct theme -->
+    <!-- Zero-FOUC script: runs immediately before body paints and across Astro view transitions -->
     <script is:inline>
-      const storedTheme = localStorage.getItem('theme');
-      const systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-      if (storedTheme === 'dark' || (!storedTheme && systemDark)) {
-        document.documentElement.classList.add('dark');
-      } else {
-        document.documentElement.classList.add('light');
+      function applyThemeToDoc(doc) {
+        const storedTheme = localStorage.getItem('theme');
+        const systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        if (storedTheme === 'dark' || (!storedTheme && systemDark)) {
+          doc.documentElement.classList.add('dark');
+          doc.documentElement.classList.remove('light');
+        } else {
+          doc.documentElement.classList.remove('dark');
+          doc.documentElement.classList.add('light');
+        }
       }
+      applyThemeToDoc(document);
+      document.addEventListener('astro:before-swap', (event) => {
+        if (event && event.newDocument) {
+          applyThemeToDoc(event.newDocument);
+        }
+      });
     </script>
   </head>
   <body class="min-h-screen flex flex-col bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 antialiased transition-colors duration-200">
     <Header />
-    <main class="flex-1 flex flex-col">
+    <main transition:name="page-content" class="flex-1 flex flex-col">
       <slot />
     </main>
     <Footer compact={compactFooter} />
