@@ -1,43 +1,16 @@
-# Astro Starter Kit: Minimal
+# Elhussien Muhammad — AI Engineer Portfolio
 
-```sh
-npm create astro@latest -- --template minimal
-```
+Personal portfolio website showcasing applied AI engineering projects, interactive experience timeline, and verified certifications.
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+**Live Website:** https://elhussien-mhmd.github.io/
 
-## 🚀 Project Structure
+## Pages
+- **About (`/`)** — Profile overview, Core AI Stack, featured projects, and featured Coursera certificates
+- **Projects (`/projects/`)** — CapoPus (AI Speech & Voice Workspace) and Fakrly (Generative AI Office Suite)
+- **Experience (`/experience/`)** — Interactive 3D perspective horizontal milestone timeline (2021 — 2026)
+- **Certificates (`/certificates/`)** — Verified Coursera credentials with previews and verification links
+- **Contact (`/contact/`)** — Collaboration inquiries and profile links
 
-Inside of your Astro project, you'll see the following folders and files:
-
-```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
-```
-
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
-
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
-
-Any static assets, like images, can be placed in the `public/` directory.
-
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+## Tech Stack
+- Astro 7 + Tailwind CSS v4
+- Automated static deployment to GitHub Pages via GitHub Actions
